@@ -442,10 +442,23 @@ document.head.appendChild(sectionStyle);
 
 const sectionEffects = ['section-reveal-up', 'section-reveal-pop', 'section-reveal-left', 'section-reveal-right'];
 const noRevealSections = ['.hero', '.page-hero', '.cta-banner', '.no-reveal'];
+// Sections get their own observer: the shared one needs 15% of the element on screen,
+// which a tall section (blog list / long post in one column on small screens) can
+// never reach — it would stay invisible. Instead, reveal as soon as its top edge is
+// 10% up from the bottom of the screen, however tall the section is.
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      sectionObserver.unobserve(entry.target);
+    }
+  });
+}, { rootMargin: '0px 0px -10% 0px' });
+
 let sectionEffectIndex = 0;
 document.querySelectorAll('section').forEach((section) => {
   if (noRevealSections.some((sel) => section.matches(sel))) return;
   section.classList.add('section-reveal', sectionEffects[sectionEffectIndex % sectionEffects.length]);
   sectionEffectIndex++;
-  observer.observe(section);
+  sectionObserver.observe(section);
 });
