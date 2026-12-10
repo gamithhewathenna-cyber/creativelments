@@ -48,6 +48,7 @@
   font-variant-numeric: tabular-nums;
 }
 .pkg-price-period { font-size: .9rem; color: var(--gray); font-weight: 500; }
+.pkg-icon-img { width: 30px; height: 30px; object-fit: contain; }
 
 .pkg-features {
   display: flex;
