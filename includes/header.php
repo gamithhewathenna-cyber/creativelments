@@ -87,6 +87,9 @@ if ($sameAs) $orgSchema['sameAs'] = $sameAs;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=<?= @filemtime(__DIR__ . '/../assets/css/style.css') ?: time() ?>">
+<?php foreach ($pageStyles ?? [] as $pageStyle): // extra stylesheets a single page asks for, e.g. packages.php ?>
+<link rel="stylesheet" href="<?= $pageStyle ?>?v=<?= @filemtime(__DIR__ . '/..' . $pageStyle) ?: time() ?>">
+<?php endforeach; ?>
 </head>
 <body class="page-<?= sanitize($currentPage) ?>">
 
@@ -112,6 +115,9 @@ if ($sameAs) $orgSchema['sameAs'] = $sameAs;
       <li><a href="/" class="<?= $currentPage === 'index' ? 'active' : '' ?>">Home</a></li>
       <li><a href="/our-work.php" class="<?= $currentPage === 'our-work' ? 'active' : '' ?>">Our Work</a></li>
       <li><a href="/services.php" class="<?= $currentPage === 'services' ? 'active' : '' ?>">Services</a></li>
+      <?php if (($settings['packages_published'] ?? '') === '1' || isLoggedIn()): // hidden until published; admins can preview ?>
+      <li><a href="/packages" class="<?= $currentPage === 'packages' ? 'active' : '' ?>">Packages</a></li>
+      <?php endif; ?>
       <li><a href="/blog.php" class="<?= $currentPage === 'blog' ? 'active' : '' ?>">Blog</a></li>
       <li><a href="/about.php" class="<?= $currentPage === 'about' ? 'active' : '' ?>">About</a></li>
       <li><a href="/contact.php" class="<?= $currentPage === 'contact' ? 'active' : '' ?>">Contact</a></li>

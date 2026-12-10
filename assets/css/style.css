@@ -207,6 +207,12 @@ h3 { font-size: 1.35rem; }
 }
 .nav-menu a:hover, .nav-menu a.active { color: var(--orange); background: rgba(255,146,67,.08); }
 
+/* Tablet/small laptop: tighter nav so all 7 links stay on one line beside the logo */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-menu a { padding: .5rem .5rem; font-size: .8rem; }
+  .logo-img { width: 200px; height: 41px; }
+}
+
 .nav-toggle {
   display: none;
   flex-direction: column;
