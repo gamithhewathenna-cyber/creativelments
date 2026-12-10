@@ -28,16 +28,16 @@ function getPackagesPageData() {
             'description'  => 'Professional digital services designed to grow your business. Transparent pricing, predictable monthly costs and dedicated expert support.',
             'primary_cta'  => 'View Packages',
             'secondary_cta'=> 'Talk to Our Team',
-            'image'        => '', // optional upload (uploads/sections/) — replaces the built-in device illustration
         ],
 
         'packages_section' => [
             'enabled' => true,
-            'heading' => 'Monthly Packages',
+            'eyebrow' => 'Monthly Packages',
+            'heading' => 'Transparent Monthly Pricing',
         ],
 
         // 'currency' is shown before the price exactly as typed (e.g. "$", "AUD ", "LKR ").
-        // Left empty for now to match the approved design — confirm before going live.
+        // Left empty for now — confirm before going live.
         'packages' => [
             [
                 'slug'           => 'website',
