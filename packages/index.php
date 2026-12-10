@@ -91,10 +91,6 @@ if ($faq['enabled'] && $faq['items']) {
 }
 ?>
 
-<?php if (!$isPublished): ?>
-<div class="pkg-preview-bar" role="status">Preview — this page is hidden from visitors until it is published.</div>
-<?php endif; ?>
-
 <?php if ($hero['enabled']): ?>
 <section class="page-hero">
   <div class="container">

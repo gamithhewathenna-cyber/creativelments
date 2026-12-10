@@ -6,16 +6,6 @@
    those don't cover, using the theme's colour variables.
    ============================================================ */
 
-/* ---- Preview bar (admins only, while unpublished) ---- */
-.pkg-preview-bar {
-  background: var(--orange);
-  color: var(--white);
-  text-align: center;
-  font-size: .82rem;
-  font-weight: 600;
-  padding: .55rem 1rem;
-}
-
 /* ---- Hero buttons ---- */
 .pkg-hero-actions {
   display: flex;
