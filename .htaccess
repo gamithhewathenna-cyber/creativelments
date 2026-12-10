@@ -8,12 +8,6 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
-# Packages page lives at the clean URL /packages (served by packages.php);
-# the .php address redirects there so search engines see one URL.
-RewriteCond %{THE_REQUEST} \s/packages\.php[\s?] [NC]
-RewriteRule ^packages\.php$ /packages [R=301,L]
-RewriteRule ^packages/?$ packages.php [L,QSA]
-
 ErrorDocument 404 /404.php
 
 # Compress text-based responses (major payload-size win)

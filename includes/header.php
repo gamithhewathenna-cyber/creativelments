@@ -9,7 +9,8 @@ foreach ($settingsRaw as $row) {
     $settings[$row['setting_key']] = $row['setting_value'];
 }
 
-$currentPage = basename($_SERVER['PHP_SELF'], '.php');
+// A page served as a folder index (e.g. packages/index.php) sets this itself first.
+$currentPage = $currentPage ?? basename($_SERVER['PHP_SELF'], '.php');
 
 // Per-page SEO overrides. Pages with a single item (service.php, blog-post.php) set
 // $seoTitle/$seoDescription themselves before including this file; static pages fall
@@ -116,7 +117,7 @@ if ($sameAs) $orgSchema['sameAs'] = $sameAs;
       <li><a href="/our-work.php" class="<?= $currentPage === 'our-work' ? 'active' : '' ?>">Our Work</a></li>
       <li><a href="/services.php" class="<?= $currentPage === 'services' ? 'active' : '' ?>">Services</a></li>
       <?php if (($settings['packages_published'] ?? '') === '1' || isLoggedIn()): // hidden until published; admins can preview ?>
-      <li><a href="/packages" class="<?= $currentPage === 'packages' ? 'active' : '' ?>">Packages</a></li>
+      <li><a href="/packages/" class="<?= $currentPage === 'packages' ? 'active' : '' ?>">Packages</a></li>
       <?php endif; ?>
       <li><a href="/blog.php" class="<?= $currentPage === 'blog' ? 'active' : '' ?>">Blog</a></li>
       <li><a href="/about.php" class="<?= $currentPage === 'about' ? 'active' : '' ?>">About</a></li>

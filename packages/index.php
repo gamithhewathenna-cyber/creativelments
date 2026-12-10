@@ -1,4 +1,7 @@
 <?php
+// Served at /packages/ as a folder index, so the clean URL needs no .htaccess rewrite.
+// Run from the site root so the relative includes below (and in header/404) resolve.
+chdir(__DIR__ . '/..');
 require_once 'includes/config.php';
 require_once 'includes/packages-data.php';
 $db = getDB();
@@ -9,6 +12,7 @@ $publishedStmt = $db->prepare("SELECT setting_value FROM settings WHERE setting_
 $publishedStmt->execute();
 $isPublished = $publishedStmt->fetchColumn() === '1';
 if (!$isPublished && !isLoggedIn()) {
+    $currentPage = '404';
     require '404.php';
     exit;
 }
@@ -22,7 +26,8 @@ $seoDescription = $page['seo']['description'];
 if (!empty($page['seo']['og_image'])) {
     $ogImage = rtrim(SITE_URL, '/') . '/uploads/sections/' . $page['seo']['og_image'];
 }
-$pageStyles = ['/assets/css/packages.css'];
+$pageStyles  = ['/assets/css/packages.css'];
+$currentPage = 'packages'; // the script itself is index.php — tell header.php which page this is
 
 require_once 'includes/header.php';
 
@@ -355,6 +360,6 @@ if ($faq['enabled'] && $faq['items']) {
   </div>
 </div>
 
-<script src="/assets/js/packages.js?v=<?= @filemtime(__DIR__ . '/assets/js/packages.js') ?: time() ?>" defer></script>
+<script src="/assets/js/packages.js?v=<?= @filemtime(__DIR__ . '/../assets/js/packages.js') ?: time() ?>" defer></script>
 
 <?php require_once 'includes/footer.php'; ?>
