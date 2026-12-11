@@ -1,5 +1,6 @@
 <?php
-// Handles the "Talk to Our Team" enquiry form on /packages/.
+// Handles the "Talk to Our Team" enquiry form on /packages/ (the form posts to
+// /packages/, which loads this file — see packages/index.php).
 // Saves to the enquiries table (Admin → Enquiries), emails the team, and sends
 // the customer a confirmation. Protected by CSRF, word verification, a honeypot
 // and a short per-session cool-down.

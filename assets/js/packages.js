@@ -109,7 +109,7 @@
     });
     if (firstInvalid) { firstInvalid.focus(); return; }
 
-    const endpoint = form.dataset.endpoint || '/package-enquiry-handler.php';
+    const endpoint = form.dataset.endpoint || '/packages/';
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';

@@ -5,6 +5,13 @@ chdir(__DIR__ . '/..');
 require_once 'includes/config.php';
 require_once 'includes/packages-data.php';
 require_once 'includes/csrf.php';
+
+// The enquiry form posts back to /packages/ itself: the live server 301-redirects
+// "*.php" URLs to extension-less ones, and a redirect turns a POST into a GET.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    require 'package-enquiry-handler.php';
+    exit;
+}
 $db = getDB();
 
 // The page stays hidden from visitors until it's published (settings key
