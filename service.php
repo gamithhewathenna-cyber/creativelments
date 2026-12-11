@@ -131,7 +131,7 @@ $icons = [
 
 <section class="section" style="text-align:center;padding-top:0">
   <div class="container" style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center">
-    <a href="https://wa.me/<?= sanitize($settings['whatsapp'] ?? '94777130597') ?>" class="btn btn-primary" target="_blank">Get Pricing</a>
+    <a href="/packages/" class="btn btn-primary">Get Pricing</a>
     <a href="/contact.php" class="btn btn-outline" style="color:#0A0F1E;border-color:#E2E8F0">Contact Us</a>
     <a href="/services.php" class="btn btn-dark">← Back to Services</a>
   </div>
