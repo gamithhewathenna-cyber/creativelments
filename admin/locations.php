@@ -5,7 +5,7 @@ require_once 'admin-auth.php';
 // Delete
 if (isset($_GET['delete'])) {
     $db->prepare("DELETE FROM locations WHERE id=?")->execute([$_GET['delete']]);
-    regenerateSitemap($db);
+    regenerateCleanSitemap($db);
     header('Location: /admin/locations.php?msg=deleted');
     exit;
 }
@@ -16,7 +16,7 @@ if (isset($_GET['toggle'])) {
     $stmt->execute([$_GET['toggle']]);
     $cur = $stmt->fetchColumn();
     $db->prepare("UPDATE locations SET active=? WHERE id=?")->execute([!$cur, $_GET['toggle']]);
-    regenerateSitemap($db);
+    regenerateCleanSitemap($db);
     header('Location: /admin/locations.php');
     exit;
 }
@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $params[] = $image;
                 $db->prepare($sql)->execute($params);
             }
-            regenerateSitemap($db);
+            regenerateCleanSitemap($db);
             header('Location: /admin/locations.php?msg=saved');
             exit;
         } catch (PDOException $e) {
@@ -216,7 +216,7 @@ if (isset($_GET['msg'])): ?>
       <td><span class="pill <?= $l['active'] ? 'pill-green' : 'pill-red' ?>"><?= $l['active'] ? 'Active' : 'Hidden' ?></span></td>
       <td style="display:flex;gap:.5rem">
         <a href="?edit=<?= $l['id'] ?>" class="btn btn-outline btn-sm">Edit</a>
-        <?php if (!empty($l['slug'])): ?><a href="/location.php?slug=<?= urlencode($l['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a><?php endif; ?>
+        <?php if (!empty($l['slug'])): ?><a href="/location?slug=<?= urlencode($l['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a><?php endif; ?>
         <a href="?toggle=<?= $l['id'] ?>" class="btn btn-outline btn-sm"><?= $l['active'] ? 'Hide' : 'Show' ?></a>
         <a href="?delete=<?= $l['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Del</a>
       </td>

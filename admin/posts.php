@@ -4,7 +4,7 @@ require_once 'admin-auth.php';
 
 if (isset($_GET['delete'])) {
     $db->prepare("DELETE FROM posts WHERE id=?")->execute([$_GET['delete']]);
-    regenerateSitemap($db);
+    regenerateCleanSitemap($db);
     header('Location: /admin/posts.php?msg=deleted');
     exit;
 }
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['new_category'])) {
         } else {
             $db->prepare("INSERT INTO posts (title,slug,excerpt,content,image,category,status,focus_keyphrase,seo_title,meta_description) VALUES (?,?,?,?,?,?,?,?,?,?)")->execute([$title,$slug,$excerpt,$content,$image,$cat,$status,$keyphrase,$seoTitle,$metaDesc]);
         }
-        regenerateSitemap($db);
+        regenerateCleanSitemap($db);
         header('Location: /admin/posts.php?msg=saved');
         exit;
     }
@@ -219,7 +219,7 @@ if (isset($_GET['msg']) && isset($postMsgs[$_GET['msg']])): ?>
       <td><?= date('d M Y', strtotime($p['created_at'])) ?></td>
       <td style="display:flex;gap:.5rem">
         <a href="?edit=<?= $p['id'] ?>" class="btn btn-outline btn-sm">Edit</a>
-        <a href="/blog-post.php?slug=<?= urlencode($p['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a>
+        <a href="/blog-post?slug=<?= urlencode($p['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a>
         <a href="?delete=<?= $p['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Del</a>
       </td>
     </tr>

@@ -3,6 +3,7 @@
 // first are free to run header('Location: ...') redirects (delete/toggle/save)
 // before admin-header.php prints anything to the browser.
 require_once '../includes/config.php';
+require_once __DIR__ . '/../includes/sitemap.php';
 requireLogin();
 if (!empty($requireAdminRole)) requireAdmin();
 

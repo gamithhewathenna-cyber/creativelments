@@ -27,6 +27,8 @@ $descTag  = $seoDescription !== '' ? sanitize($seoDescription) : $defaultDesc;
 // but strips any other query params (utm_source, etc.) so link equity isn't split.
 $reqPath = strtok($_SERVER['REQUEST_URI'], '?');
 if (basename($reqPath) === 'index.php') $reqPath = rtrim(dirname($reqPath), '/') . '/';
+// The live server serves pages without ".php" (e.g. /about) and redirects the .php form there.
+$reqPath = preg_replace('/\.php$/', '', $reqPath);
 $canonicalUrl = rtrim(SITE_URL, '/') . $reqPath;
 if (!empty($_GET['slug'])) $canonicalUrl .= '?slug=' . urlencode($_GET['slug']);
 
@@ -114,14 +116,14 @@ if ($sameAs) $orgSchema['sameAs'] = $sameAs;
     </button>
     <ul class="nav-menu" id="navMenu">
       <li><a href="/" class="<?= $currentPage === 'index' ? 'active' : '' ?>">Home</a></li>
-      <li><a href="/our-work.php" class="<?= $currentPage === 'our-work' ? 'active' : '' ?>">Our Work</a></li>
-      <li><a href="/services.php" class="<?= $currentPage === 'services' ? 'active' : '' ?>">Services</a></li>
+      <li><a href="/our-work" class="<?= $currentPage === 'our-work' ? 'active' : '' ?>">Our Work</a></li>
+      <li><a href="/services" class="<?= $currentPage === 'services' ? 'active' : '' ?>">Services</a></li>
       <?php if (($settings['packages_published'] ?? '') === '1' || isLoggedIn()): // hidden until published; admins can preview ?>
       <li><a href="/packages/" class="<?= $currentPage === 'packages' ? 'active' : '' ?>">Packages</a></li>
       <?php endif; ?>
-      <li><a href="/blog.php" class="<?= $currentPage === 'blog' ? 'active' : '' ?>">Blog</a></li>
-      <li><a href="/about.php" class="<?= $currentPage === 'about' ? 'active' : '' ?>">About</a></li>
-      <li><a href="/contact.php" class="<?= $currentPage === 'contact' ? 'active' : '' ?>">Contact</a></li>
+      <li><a href="/blog" class="<?= $currentPage === 'blog' ? 'active' : '' ?>">Blog</a></li>
+      <li><a href="/about" class="<?= $currentPage === 'about' ? 'active' : '' ?>">About</a></li>
+      <li><a href="/contact" class="<?= $currentPage === 'contact' ? 'active' : '' ?>">Contact</a></li>
     </ul>
   </div>
 </nav>

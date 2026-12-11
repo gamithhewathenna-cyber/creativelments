@@ -4,7 +4,7 @@ require_once 'admin-auth.php';
 
 if (isset($_GET['delete'])) {
     $db->prepare("DELETE FROM services WHERE id=?")->execute([$_GET['delete']]);
-    regenerateSitemap($db);
+    regenerateCleanSitemap($db);
     header('Location: /admin/services.php?msg=deleted');
     exit;
 }
@@ -13,7 +13,7 @@ if (isset($_GET['toggle'])) {
     $stmt->execute([$_GET['toggle']]);
     $cur = $stmt->fetchColumn();
     $db->prepare("UPDATE services SET active=? WHERE id=?")->execute([!$cur, $_GET['toggle']]);
-    regenerateSitemap($db);
+    regenerateCleanSitemap($db);
     header('Location: /admin/services.php');
     exit;
 }
@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $db->prepare("INSERT INTO services (title,slug,description,content_heading,content,content2_heading,content2,icon,sort_order,focus_keyphrase,seo_title,meta_description,detail_image1,detail_image2) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
                    ->execute([$t,$slug,$desc,$heading1,$content,$heading2,$content2,$icon,$sort,$keyphrase,$seoTitle,$metaDesc,$image1,$image2]);
             }
-            regenerateSitemap($db);
+            regenerateCleanSitemap($db);
             header('Location: /admin/services.php?msg=saved');
             exit;
         } catch (PDOException $e) {
@@ -216,7 +216,7 @@ if (isset($_GET['msg'])): ?><div class="alert alert-success">Saved.</div><?php e
       <td><span class="pill <?= $s['active'] ? 'pill-green' : 'pill-red' ?>"><?= $s['active'] ? 'Active' : 'Hidden' ?></span></td>
       <td style="display:flex;gap:.5rem">
         <a href="?edit=<?= $s['id'] ?>" class="btn btn-outline btn-sm">Edit</a>
-        <?php if (!empty($s['slug'])): ?><a href="/service.php?slug=<?= urlencode($s['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a><?php endif; ?>
+        <?php if (!empty($s['slug'])): ?><a href="/service?slug=<?= urlencode($s['slug']) ?>" class="btn btn-outline btn-sm" target="_blank">View</a><?php endif; ?>
         <a href="?toggle=<?= $s['id'] ?>" class="btn btn-outline btn-sm"><?= $s['active'] ? 'Hide' : 'Show' ?></a>
         <a href="?delete=<?= $s['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Del</a>
       </td>

@@ -3,6 +3,7 @@
 // Seeds the initial 10 GEO landing pages (5 Australia + 5 USA). Safe to re-run: it skips
 // any city slug that already exists, so it won't create duplicates.
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/sitemap.php';
 requireLogin();
 requireAdmin();
 $db = getDB();
@@ -322,7 +323,7 @@ foreach ($locations as $loc) {
     $inserted++;
 }
 
-regenerateSitemap($db);
+regenerateCleanSitemap($db);
 
 echo "<h2>Location seeding complete</h2>";
 echo "<p>Inserted: <strong>$inserted</strong> &nbsp; Skipped (already existed): <strong>$skipped</strong></p>";
