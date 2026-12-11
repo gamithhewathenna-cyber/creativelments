@@ -32,7 +32,7 @@ echo renderBreadcrumbs([
       foreach ($services as $svc): ?>
       <div class="service-card">
         <div class="service-icon"><?= $icons[$svc['icon']] ?? $icons['star'] ?></div>
-        <h3><?= sanitize($svc['title']) ?></h3>
+        <h2><?= sanitize($svc['title']) ?></h2>
         <p><?= sanitize($svc['description']) ?></p>
         <div style="margin-top:1.25rem">
           <?php if (!empty($svc['slug'])): ?>

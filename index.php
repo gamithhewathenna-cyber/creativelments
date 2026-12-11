@@ -25,7 +25,8 @@ $whyUsImages   = $db->query("SELECT title, image FROM projects WHERE active=1 AN
           <?php if (!empty($slide['badge'])): ?>
           <div class="hero-badge"><span>⚡</span> <?= sanitize($slide['badge']) ?></div>
           <?php endif; ?>
-          <h1<?= !empty($slide['title_font_size']) ? ' style="font-size:' . intval($slide['title_font_size']) . 'px"' : '' ?>><?= sanitizeBr($slide['title']) ?></h1>
+          <?php $slideTag = $i === 0 ? 'h1' : 'h2'; // one H1 per page: the first slide's title ?>
+          <<?= $slideTag ?> class="hero-title"<?= !empty($slide['title_font_size']) ? ' style="font-size:' . intval($slide['title_font_size']) . 'px"' : '' ?>><?= sanitizeBr($slide['title']) ?></<?= $slideTag ?>>
           <?php if (!empty($slide['description'])): ?>
           <p><?= sanitize($slide['description']) ?></p>
           <?php endif; ?>

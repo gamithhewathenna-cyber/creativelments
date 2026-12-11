@@ -31,7 +31,7 @@ echo renderBreadcrumbs([
         </div>
         <div class="blog-body">
           <span class="blog-cat"><?= sanitize($post['category']) ?></span>
-          <h3><?= sanitize($post['title']) ?></h3>
+          <h2><?= sanitize($post['title']) ?></h2>
           <p><?= sanitize($post['excerpt']) ?></p>
           <div class="blog-meta"><?= date('d M Y', strtotime($post['created_at'])) ?></div>
         </div>

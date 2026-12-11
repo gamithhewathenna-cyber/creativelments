@@ -320,7 +320,7 @@ body.page-index .navbar.scrolled {
   font-weight: 600;
   margin-bottom: 1.25rem;
 }
-.hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.8rem); margin-bottom: 1.25rem; color: var(--text); }
+.hero h1, .hero .hero-title { font-size: clamp(1.7rem, 3.6vw, 2.8rem); margin-bottom: 1.25rem; color: var(--text); }
 .hero p { font-size: .95rem; color: var(--text); max-width: 520px; margin-bottom: 1.5rem; margin-left: auto; }
 .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end; }
 .hero-cta .btn { font-size: .82rem; padding: .7rem 1.5rem; }
@@ -419,7 +419,7 @@ body.page-index .navbar.scrolled {
   margin-bottom: 1.25rem;
   color: var(--orange);
 }
-.service-card h3 { margin-bottom: .6rem; font-size: 1.1rem; }
+.service-card h3, .service-card h2 { margin-bottom: .6rem; font-size: 1.1rem; }
 
 /* ---- GEO Location Page ---- */
 .location-badge { display: inline-flex; align-items: center; gap: .4rem; }
@@ -605,7 +605,7 @@ body.page-index .navbar.scrolled {
 }
 .portfolio-item:hover .portfolio-overlay { opacity: 1; }
 .portfolio-item:hover .portfolio-img { transform: scale(1.05); }
-.portfolio-meta h4 { color: var(--white); font-size: 1rem; }
+.portfolio-meta h4, .portfolio-meta h2 { color: var(--white); font-size: 1rem; }
 .portfolio-meta span { color: var(--teal); font-size: .8rem; }
 
 /* ---- Homepage Recent Projects (full-width row with arrow navigation) ---- */
@@ -994,7 +994,7 @@ body.page-index .navbar.scrolled {
 }
 .contact-card-info { position: relative; background: var(--teal); color: var(--white); padding: 2.5rem 2rem; overflow: hidden; }
 .contact-card-info-inner { position: relative; z-index: 2; }
-.contact-card-info h3 { font-size: 1.3rem; margin-bottom: .75rem; color: var(--white); }
+.contact-card-info h3, .contact-card-info h2 { font-size: 1.3rem; margin-bottom: .75rem; color: var(--white); }
 .contact-card-info p { font-size: .88rem; color: rgba(255,255,255,.85); margin-bottom: 2rem; line-height: 1.6; }
 .contact-info-item { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; font-size: .88rem; }
 .contact-info-item svg { flex-shrink: 0; }
@@ -1092,7 +1092,7 @@ body.page-index .navbar.scrolled {
   border-radius: 100px;
   margin-bottom: .75rem;
 }
-.blog-body h3 { font-size: 1.05rem; margin-bottom: .6rem; line-height: 1.4; }
+.blog-body h3, .blog-body h2 { font-size: 1.05rem; margin-bottom: .6rem; line-height: 1.4; }
 .blog-body p { color: var(--text); font-size: .88rem; }
 .blog-meta { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--light); font-size: .8rem; color: var(--gray); }
 
@@ -1314,7 +1314,7 @@ body.page-index .navbar.scrolled {
 }
 .footer-social a:hover { background: var(--primary); color: var(--white); }
 
-.footer h4 { font-size: .9rem; font-weight: 700; margin-bottom: 1.25rem; }
+.footer h4, .footer .footer-title { font-size: .9rem; font-weight: 700; margin-bottom: 1.25rem; }
 .footer ul li { margin-bottom: .65rem; }
 .footer ul a { color: rgba(255,255,255,.55); font-size: .88rem; transition: color .2s; }
 .footer ul a:hover { color: var(--white); }
@@ -1448,7 +1448,7 @@ body.page-index .navbar.scrolled {
     text-overflow: ellipsis;
   }
   /* !important so every slide is the same size on mobile, even ones with a custom desktop Heading Font Size set in admin */
-  .hero h1 { font-size: clamp(1.15rem, 4.2vw, 1.4rem) !important; margin-bottom: .5rem; }
+  .hero h1, .hero .hero-title { font-size: clamp(1.15rem, 4.2vw, 1.4rem) !important; margin-bottom: .5rem; }
   .hero p { font-size: .78rem; margin-left: auto; margin-right: auto; margin-bottom: .7rem; }
   .hero-cta { justify-content: center; }
   .hero-cta .btn { font-size: .68rem; padding: .45rem .9rem; }
@@ -1545,7 +1545,8 @@ body.page-index .navbar.scrolled {
   transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .4s ease;
 }
 .project-modal.open .project-modal-inner { transform: translateY(0) scale(1); opacity: 1; }
-.project-modal-inner h2 { color: var(--navy); font-size: 1.9rem; margin-bottom: 1rem; }
+.project-modal-inner h2, .project-modal-inner .project-modal-title { color: var(--navy); font-size: 1.9rem; margin-bottom: 1rem; }
+.project-modal-title { font-family: 'Poppins', sans-serif; font-weight: 700; line-height: 1.18; }
 .project-modal-inner p { color: var(--navy); font-size: .95rem; line-height: 1.85; margin-bottom: 2.5rem; max-width: 1200px; }
 .project-modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; align-items: start; }
 .project-modal-img-wrap {
@@ -1599,7 +1600,7 @@ body.page-index .navbar.scrolled {
 
 @media (max-width: 640px) {
   .project-modal { padding: 4.5rem 1rem 2rem; }
-  .project-modal-inner h2 { font-size: 1.35rem; }
+  .project-modal-inner h2, .project-modal-inner .project-modal-title { font-size: 1.35rem; }
   .project-modal-gallery { grid-template-columns: 1fr; }
   .project-modal-img-wrap { height: 260px; }
   .project-modal-footer { justify-content: flex-start; }

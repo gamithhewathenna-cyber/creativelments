@@ -33,7 +33,7 @@
       </div>
     </div>
     <div class="footer-links">
-      <h4>Quick Links</h4>
+      <h2 class="footer-title">Quick Links</h2>
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/our-work">Our Work</a></li>
@@ -44,7 +44,7 @@
       </ul>
     </div>
     <div class="footer-services">
-      <h4>Services</h4>
+      <h2 class="footer-title">Services</h2>
       <ul>
         <?php
         $footerServices = $db->query("SELECT title, slug FROM services WHERE active=1 ORDER BY sort_order LIMIT 6")->fetchAll();
@@ -56,7 +56,7 @@
       </ul>
     </div>
     <div class="footer-contact">
-      <h4>Get In Touch</h4>
+      <h2 class="footer-title">Get In Touch</h2>
       <p><?= sanitize($settings['address'] ?? '') ?></p>
       <p><a href="tel:<?= sanitize($settings['phone'] ?? '') ?>"><?= sanitize($settings['phone'] ?? '') ?></a></p>
       <p><a href="mailto:<?= sanitize($settings['email'] ?? '') ?>"><?= sanitize($settings['email'] ?? '') ?></a></p>
@@ -169,7 +169,7 @@
 <div class="project-modal" id="projectModal">
   <button class="project-modal-close" id="projectModalClose" aria-label="Close">&times;</button>
   <div class="project-modal-inner">
-    <h2 id="projectModalTitle"></h2>
+    <div class="project-modal-title" id="projectModalTitle"></div>
     <p id="projectModalDesc"></p>
     <div class="project-modal-gallery" id="projectModalGallery"></div>
     <a href="#" id="projectModalLink" class="project-modal-link" target="_blank" rel="noopener" style="display:none">Visit Live Project ↗</a>

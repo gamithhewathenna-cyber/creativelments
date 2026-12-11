@@ -21,7 +21,7 @@ echo renderBreadcrumbs([
 
 <section class="section no-reveal">
   <div class="container">
-    <h1 class="sr-only">Our Work</h1>
+    <h1 class="sr-only">Our Work: Web Design, Branding &amp; Digital Marketing Projects</h1>
     <!-- Filter Tabs -->
     <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem;justify-content:flex-start">
       <button class="filter-btn active" data-filter="all">All</button>
@@ -46,7 +46,7 @@ echo renderBreadcrumbs([
         <?php endif; ?>
         <div class="portfolio-overlay">
           <div class="portfolio-meta">
-            <h4><?= sanitize($proj['title']) ?></h4>
+            <h2><?= sanitize($proj['title']) ?></h2>
             <span><?= sanitize(str_replace(',', ', ', $proj['category'])) ?></span>
           </div>
         </div>
