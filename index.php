@@ -118,7 +118,7 @@ $whyUsImages   = $db->query("SELECT title, image FROM projects WHERE active=1 AN
       </div>
     </div>
     <div style="text-align:center;margin-top:2.5rem">
-      <a href="/contact.php" class="btn btn-primary">Let's Optimize Your Website</a>
+      <a href="/packages/" class="btn btn-primary">Let's Optimize Your Website</a>
     </div>
   </div>
 </section>
