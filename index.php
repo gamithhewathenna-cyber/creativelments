@@ -30,8 +30,11 @@ $whyUsImages   = $db->query("SELECT title, image FROM projects WHERE active=1 AN
           <p><?= sanitize($slide['description']) ?></p>
           <?php endif; ?>
           <?php if (!empty($slide['button_text']) && !empty($slide['button_link'])): ?>
+          <?php // Links to other sites (e.g. WhatsApp) open in a new tab; this site's own pages don't.
+                $slideLinkHost = parse_url($slide['button_link'], PHP_URL_HOST);
+                $slideLinkExternal = $slideLinkHost && strcasecmp(preg_replace('/^www\./i', '', $slideLinkHost), parse_url(SITE_URL, PHP_URL_HOST)) !== 0; ?>
           <div class="hero-cta">
-            <a href="<?= sanitize($slide['button_link']) ?>" class="btn btn-primary" target="_blank"><?= sanitize($slide['button_text']) ?></a>
+            <a href="<?= sanitize($slide['button_link']) ?>" class="btn btn-primary"<?= $slideLinkExternal ? ' target="_blank" rel="noopener"' : '' ?>><?= sanitize($slide['button_text']) ?></a>
           </div>
           <?php endif; ?>
         </div>

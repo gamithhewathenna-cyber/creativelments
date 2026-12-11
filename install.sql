@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS `hero_slides` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `hero_slides` (`image`, `badge`, `title`, `description`, `button_text`, `button_link`, `sort_order`) VALUES
-('slide1.jpg', 'Trusted by 130+ businesses across Australia & Sri Lanka', 'Your Digital Agency for Melbourne & Sydney', 'We combine global design standards with local market knowledge — so your business gets found, clicked, and remembered.', 'Get a Free Quote', 'https://wa.me/94777130597', 1);
+('slide1.jpg', 'Trusted by 130+ businesses across Australia & Sri Lanka', 'Your Digital Agency for Melbourne & Sydney', 'We combine global design standards with local market knowledge — so your business gets found, clicked, and remembered.', 'Get a Free Quote', '/packages/', 1);
 
 -- ----------------------------
 -- Client Logos
