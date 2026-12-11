@@ -105,7 +105,7 @@ endif;
           <?= cleanPostHtml($post['content']) ?>
         </div>
         <aside class="blog-post-cta">
-          <h3><?= $postService ? 'Need help with ' . sanitize(strtolower($postService['title'])) . '?' : 'Ready to grow your business online?' ?></h3>
+          <h3><?= $postService ? 'Need help with ' . sanitize($postService['title']) . '?' : 'Ready to grow your business online?' ?></h3>
           <p><?= $postService ? sanitize($postService['description']) : 'Creative Elements helps businesses get found on Google and turn visitors into customers.' ?></p>
           <div class="blog-post-cta-actions">
             <?php if ($packagesLive): ?><a href="/packages/" class="btn btn-primary">View Packages &amp; Pricing</a><?php endif; ?>
