@@ -235,7 +235,7 @@ function getPackagesPageData($db) {
             'intro'        => "Tell us a little about your business and we'll get back to you within 24 hours.",
             'submit_label' => 'Send Enquiry',
             'success'      => "Thank you! Your enquiry has been received. We've sent a confirmation to your email and our team will be in touch within 24 hours.",
-            'endpoint'     => '', // empty during frontend approval — the backend phase sets the handler URL
+            'endpoint'     => '/package-enquiry-handler.php',
         ],
     ];
 }

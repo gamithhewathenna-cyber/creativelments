@@ -4,6 +4,7 @@
 chdir(__DIR__ . '/..');
 require_once 'includes/config.php';
 require_once 'includes/packages-data.php';
+require_once 'includes/csrf.php';
 $db = getDB();
 
 // The page stays hidden from visitors until it's published (settings key
@@ -232,6 +233,7 @@ if ($faq['enabled'] && $faq['items']) {
         <div id="pkgFormSuccess" class="form-success"><?= sanitize($form['success']) ?></div>
         <div id="pkgFormError" class="form-error" role="alert"></div>
         <form class="contact-form contact-form-underline" id="pkgEnquiryForm" novalidate data-endpoint="<?= sanitize($form['endpoint']) ?>">
+          <?= csrfField() ?>
           <div class="form-row">
             <div class="form-group">
               <label for="pkg-name">Full Name *</label>

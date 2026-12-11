@@ -22,15 +22,25 @@ if (isset($_GET['id'])) {
     exit;
 }
 
+// Package enquiries are marked source='packages' (needs sql/enquiries-packages.sql).
+// Before that column exists, they're recognised by their "Package: …" service.
+$isPackageEnquiry = function ($e) {
+    if (isset($e['source'])) return $e['source'] === 'packages';
+    return strncmp($e['service'] ?? '', 'Package: ', 9) === 0;
+};
+
 require_once 'admin-header.php';
 
 // View single
 if (isset($_GET['id'])) {
-    if ($enq): ?>
-    <a href="/admin/enquiries.php" class="btn btn-outline btn-sm" style="margin-bottom:1.5rem">← Back</a>
+    if ($enq):
+        $fromPackages = $isPackageEnquiry($enq); ?>
+    <a href="/admin/enquiries.php<?= $fromPackages ? '?source=packages' : '' ?>" class="btn btn-outline btn-sm" style="margin-bottom:1.5rem">← Back</a>
     <div class="card">
       <div class="card-header">
-        <h2>Enquiry from <?= sanitize($enq['name']) ?></h2>
+        <h2>Enquiry from <?= sanitize($enq['name']) ?>
+          <?php if ($fromPackages): ?><span class="pill pill-blue" style="margin-left:.5rem;vertical-align:middle">Packages</span><?php endif; ?>
+        </h2>
         <span class="pill <?= $enq['status']==='replied'?'pill-green':($enq['status']==='new'?'pill-red':'pill-yellow') ?>">
           <?= ucfirst($enq['status']) ?>
         </span>
@@ -42,11 +52,30 @@ if (isset($_GET['id'])) {
         </div>
         <div class="form-row" style="margin-top:1rem">
           <div><strong>Phone:</strong><br><?= sanitize($enq['phone'] ?: '—') ?></div>
-          <div><strong>Service:</strong><br><?= sanitize($enq['service'] ?: '—') ?></div>
+          <?php if ($fromPackages && !empty($enq['package'])): ?>
+          <div><strong>Package:</strong><br><?= sanitize($enq['package']) ?><?php if (!empty($enq['package_price'])): ?> <span style="color:#8892A4">(<?= sanitize($enq['package_price']) ?>)</span><?php endif; ?></div>
+          <?php else: ?>
+          <div><strong><?= $fromPackages ? 'Package' : 'Service' ?>:</strong><br><?= sanitize(($fromPackages ? substr($enq['service'], 9) : $enq['service']) ?: '—') ?></div>
+          <?php endif; ?>
         </div>
+        <?php if ($fromPackages && isset($enq['business_name'])): ?>
+        <div class="form-row" style="margin-top:1rem">
+          <div><strong>Business Name:</strong><br><?= sanitize($enq['business_name'] ?: '—') ?></div>
+          <div><strong>Country:</strong><br><?= sanitize($enq['country'] ?: '—') ?></div>
+        </div>
+        <div class="form-row" style="margin-top:1rem">
+          <div><strong>Website:</strong><br>
+            <?php if (!empty($enq['website'])):
+                $siteUrl = preg_match('~^https?://~i', $enq['website']) ? $enq['website'] : 'https://' . $enq['website']; ?>
+              <a href="<?= sanitize($siteUrl) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= sanitize($enq['website']) ?></a>
+            <?php else: ?>—<?php endif; ?>
+          </div>
+          <div><strong>Received:</strong><br><?= date('d M Y, g:i a', strtotime($enq['created_at'])) ?></div>
+        </div>
+        <?php endif; ?>
         <div style="margin-top:1.25rem">
-          <strong>Message:</strong>
-          <p style="margin-top:.5rem;background:#F8FAFC;padding:1rem;border-radius:8px;font-size:.92rem;line-height:1.7"><?= nl2br(sanitize($enq['message'])) ?></p>
+          <strong><?= $fromPackages ? 'Additional Requirements:' : 'Message:' ?></strong>
+          <p style="margin-top:.5rem;background:#F8FAFC;padding:1rem;border-radius:8px;font-size:.92rem;line-height:1.7"><?= $enq['message'] !== '' ? nl2br(sanitize($enq['message'])) : '<span style="color:#8892A4">None given.</span>' ?></p>
         </div>
         <div style="margin-top:1.5rem;display:flex;gap:1rem">
           <a href="mailto:<?= sanitize($enq['email']) ?>" class="btn btn-primary">Reply via Email</a>
@@ -60,18 +89,33 @@ if (isset($_GET['id'])) {
     <p>Enquiry not found.</p>
     <?php endif;
 } else {
-    $enquiries = $db->query("SELECT * FROM enquiries ORDER BY created_at DESC")->fetchAll();
+    $allEnquiries = $db->query("SELECT * FROM enquiries ORDER BY created_at DESC")->fetchAll();
+    $source = in_array($_GET['source'] ?? '', ['packages', 'contact'], true) ? $_GET['source'] : 'all';
+    $packageCount = count(array_filter($allEnquiries, $isPackageEnquiry));
+    $counts = ['all' => count($allEnquiries), 'packages' => $packageCount, 'contact' => count($allEnquiries) - $packageCount];
+    $enquiries = $source === 'all' ? $allEnquiries : array_values(array_filter($allEnquiries,
+        fn($e) => $isPackageEnquiry($e) === ($source === 'packages')));
+    $tabs = ['all' => 'All', 'packages' => 'Packages', 'contact' => 'Contact Form'];
     if (isset($_GET['deleted'])): ?><div class="alert alert-success">Enquiry deleted.</div><?php endif; ?>
     <div class="card">
-      <div class="card-header"><h2>All Enquiries</h2></div>
+      <div class="card-header">
+        <h2><?= $source === 'packages' ? 'Package Enquiries' : ($source === 'contact' ? 'Contact Form Enquiries' : 'All Enquiries') ?></h2>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <?php foreach ($tabs as $key => $label): ?>
+          <a href="/admin/enquiries.php<?= $key === 'all' ? '' : '?source=' . $key ?>" class="btn btn-sm <?= $source === $key ? 'btn-primary' : 'btn-outline' ?>"><?= $label ?> (<?= $counts[$key] ?>)</a>
+          <?php endforeach; ?>
+        </div>
+      </div>
       <table>
-        <thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Name</th><th>Email</th><th>Service / Package</th><th>From</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
         <tbody>
-        <?php foreach ($enquiries as $e): ?>
+        <?php foreach ($enquiries as $e):
+            $fromPackages = $isPackageEnquiry($e); ?>
         <tr>
-          <td><strong><?= sanitize($e['name']) ?></strong></td>
+          <td><strong><?= sanitize($e['name']) ?></strong><?php if (!empty($e['business_name'])): ?><br><small style="color:#8892A4"><?= sanitize($e['business_name']) ?></small><?php endif; ?></td>
           <td><?= sanitize($e['email']) ?></td>
-          <td><?= sanitize($e['service'] ?: '—') ?></td>
+          <td><?= sanitize($fromPackages ? (($e['package'] ?? '') ?: substr($e['service'], 9)) : ($e['service'] ?: '—')) ?></td>
+          <td><span class="pill <?= $fromPackages ? 'pill-blue' : 'pill-yellow' ?>"><?= $fromPackages ? 'Packages' : 'Contact' ?></span></td>
           <td><span class="pill <?= $e['status']==='new'?'pill-red':($e['status']==='replied'?'pill-green':'pill-yellow') ?>"><?= ucfirst($e['status']) ?></span></td>
           <td><?= date('d M Y', strtotime($e['created_at'])) ?></td>
           <td style="display:flex;gap:.5rem">
@@ -80,7 +124,7 @@ if (isset($_GET['id'])) {
           </td>
         </tr>
         <?php endforeach; ?>
-        <?php if (!$enquiries): ?><tr><td colspan="6" style="text-align:center;color:#313131;padding:2rem">No enquiries yet.</td></tr><?php endif; ?>
+        <?php if (!$enquiries): ?><tr><td colspan="7" style="text-align:center;color:#313131;padding:2rem">No enquiries yet.</td></tr><?php endif; ?>
         </tbody>
       </table>
     </div>

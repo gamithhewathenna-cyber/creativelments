@@ -153,7 +153,11 @@ function sendAppEmail($db, $to, $subject, $body, $replyTo = '', &$errorOut = nul
 }
 
 // Wraps enquiry details in a clean branded HTML email template.
-function buildEnquiryEmailHtml($fields) {
+// $opts (all optional): heading, intro (plain text shown above the details), footer.
+function buildEnquiryEmailHtml($fields, $opts = []) {
+    $heading = $opts['heading'] ?? 'New Website Enquiry';
+    $intro   = $opts['intro']   ?? '';
+    $footer  = $opts['footer']  ?? ('Sent automatically from the contact form on ' . SITE_URL);
     $rowsHtml = '';
     foreach ($fields as $label => $value) {
         if ($value === '') continue;
@@ -170,10 +174,11 @@ function buildEnquiryEmailHtml($fields) {
         . '<span style="color:#ffffff;font-size:18px;font-weight:700">' . htmlspecialchars(SITE_NAME) . '</span>'
         . '</td></tr>'
         . '<tr><td style="padding:24px">'
-        . '<h2 style="margin:0 0 16px;color:#0A0F1E;font-size:18px">New Website Enquiry</h2>'
+        . '<h2 style="margin:0 0 16px;color:#0A0F1E;font-size:18px">' . htmlspecialchars($heading) . '</h2>'
+        . ($intro !== '' ? '<p style="margin:0 0 18px;color:#313131;font-size:14px;line-height:1.6">' . nl2br(htmlspecialchars($intro)) . '</p>' : '')
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $rowsHtml . '</table>'
         . '</td></tr>'
-        . '<tr><td style="padding:16px 24px;background:#F8FAFC;color:#8892A4;font-size:12px">Sent automatically from the contact form on ' . htmlspecialchars(SITE_URL) . '</td></tr>'
+        . '<tr><td style="padding:16px 24px;background:#F8FAFC;color:#8892A4;font-size:12px">' . htmlspecialchars($footer) . '</td></tr>'
         . '</table>'
         . '</td></tr>'
         . '</table>'

@@ -109,12 +109,7 @@
     });
     if (firstInvalid) { firstInvalid.focus(); return; }
 
-    // Frontend-approval phase: the enquiry handler is built in the backend phase.
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) {
-      showError('Preview: this form is not connected yet. Enquiries will be saved and emailed once the backend is built.');
-      return;
-    }
+    const endpoint = form.dataset.endpoint || '/package-enquiry-handler.php';
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
