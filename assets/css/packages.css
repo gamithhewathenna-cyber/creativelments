@@ -23,6 +23,10 @@
   gap: 1.5rem;
   align-items: stretch;
 }
+/* Service pages show just one or two packages — keep the cards a sensible width. */
+.pkg-grid.pkg-grid-1 { grid-template-columns: minmax(0, 400px); justify-content: center; }
+.pkg-grid.pkg-grid-2 { grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: center; }
+a.pkg-card-cta { text-decoration: none; }
 .pkg-card {
   display: flex;
   flex-direction: column;
@@ -162,7 +166,7 @@
   .pkg-grid, .pkg-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .pkg-grid, .pkg-trust-grid { grid-template-columns: 1fr; }
+  .pkg-grid, .pkg-grid.pkg-grid-2, .pkg-trust-grid { grid-template-columns: 1fr; }
   .pkg-card > p { min-height: 0; }
   .pkg-hero-actions .btn { width: 100%; justify-content: center; }
   .pkg-faq-item summary { padding: 1.1rem 1.1rem; font-size: 1rem; }

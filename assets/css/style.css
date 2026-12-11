@@ -1124,6 +1124,33 @@ body.page-index .navbar.scrolled {
 .blog-content a { color: var(--teal) !important; text-decoration: underline; }
 .blog-content blockquote { border-left: 3px solid var(--teal); padding-left: 1rem; margin: 1.25rem 0; color: var(--gray) !important; font-style: italic; }
 .blog-content strong, .blog-content b { font-weight: 700 !important; }
+/* Callout / tip / CTA boxes used inside pasted posts — styled in the site theme. */
+.blog-content .callout, .blog-content .quick-tip, .blog-content .tip, .blog-content .quick-fact,
+.blog-content .concern, .blog-content .fix, .blog-content .cta, .blog-content .seo-cta, .blog-content .blog-cta {
+  background: var(--off) !important;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+}
+.blog-content .callout > :last-child, .blog-content .quick-tip > :last-child, .blog-content .tip > :last-child,
+.blog-content .quick-fact > :last-child, .blog-content .concern > :last-child, .blog-content .fix > :last-child,
+.blog-content .cta > :last-child, .blog-content .seo-cta > :last-child, .blog-content .blog-cta > :last-child { margin-bottom: 0; }
+
+/* "Need help with …?" box at the end of every blog post */
+.blog-post-cta {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), #5d2f72);
+  color: #fff;
+}
+.blog-post-cta h3 { color: #fff; font-size: 1.3rem; margin-bottom: .5rem; }
+.blog-post-cta p { color: rgba(255,255,255,.85); font-size: .95rem; line-height: 1.7; margin-bottom: 1.25rem; }
+.blog-post-cta-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.blog-post-cta .btn-primary { background: var(--orange); }
+.blog-post-cta .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); }
+.blog-post-cta .btn-outline:hover { background: #fff; color: var(--primary); }
 
 /* ---- Blog post: content + sidebar layout ---- */
 .blog-post-layout {

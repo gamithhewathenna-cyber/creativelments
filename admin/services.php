@@ -20,6 +20,8 @@ if (isset($_GET['toggle'])) {
 
 $formError = '';
 $editSvc = null;
+// FAQs need the services.faqs column (sql/seo-content.sql). Until it exists the field is hidden.
+$hasFaqColumn = (bool)$db->query("SHOW COLUMNS FROM services LIKE 'faqs'")->fetch();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id        = intval($_POST['id'] ?? 0);
@@ -36,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $keyphrase = trim($_POST['focus_keyphrase'] ?? '');
     $seoTitle  = trim($_POST['seo_title'] ?? '');
     $metaDesc  = trim($_POST['meta_description'] ?? '');
+    $faqs      = trim($_POST['faqs'] ?? '');
     $image1    = '';
     $image2    = '';
 
@@ -85,6 +88,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $db->prepare("INSERT INTO services (title,slug,description,content_heading,content,content2_heading,content2,icon,sort_order,focus_keyphrase,seo_title,meta_description,detail_image1,detail_image2) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
                    ->execute([$t,$slug,$desc,$heading1,$content,$heading2,$content2,$icon,$sort,$keyphrase,$seoTitle,$metaDesc,$image1,$image2]);
+                $id = (int)$db->lastInsertId();
+            }
+            if ($hasFaqColumn) {
+                $db->prepare("UPDATE services SET faqs=? WHERE id=?")->execute([$faqs, $id]);
             }
             regenerateCleanSitemap($db);
             header('Location: /admin/services.php?msg=saved');
@@ -95,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Validation failed — redisplay the form with what was typed
-    $editSvc = ['id' => $id, 'title' => $t, 'slug' => $slug, 'description' => $desc, 'content_heading' => $heading1, 'content' => $content, 'content2_heading' => $heading2, 'content2' => $content2, 'icon' => $icon, 'sort_order' => $sort, 'focus_keyphrase' => $keyphrase, 'seo_title' => $seoTitle, 'meta_description' => $metaDesc];
+    $editSvc = ['id' => $id, 'title' => $t, 'slug' => $slug, 'description' => $desc, 'content_heading' => $heading1, 'content' => $content, 'content2_heading' => $heading2, 'content2' => $content2, 'icon' => $icon, 'sort_order' => $sort, 'focus_keyphrase' => $keyphrase, 'seo_title' => $seoTitle, 'meta_description' => $metaDesc, 'faqs' => $faqs];
 }
 
 if (isset($_GET['edit']) && !$editSvc) {
@@ -127,7 +134,7 @@ if (isset($_GET['msg'])): ?><div class="alert alert-success">Saved.</div><?php e
       <div class="form-group">
         <label>URL Slug</label>
         <input name="slug" id="slug" value="<?= sanitize($editSvc['slug'] ?? '') ?>">
-        <small style="color:#8892A4;display:block;margin-top:.4rem">The page will be at /service.php?slug=your-slug</small>
+        <small style="color:#8892A4;display:block;margin-top:.4rem">The page will be at /service?slug=your-slug</small>
       </div>
       <div class="form-group"><label>Short Description (shown on the Services grid card)</label><textarea name="description"><?= sanitize($editSvc['description'] ?? '') ?></textarea></div>
       <div class="form-group"><label>Sort Order</label><input name="sort_order" type="number" value="<?= $editSvc['sort_order'] ?? 0 ?>" style="width:100px"></div>
@@ -175,6 +182,18 @@ if (isset($_GET['msg'])): ?><div class="alert alert-success">Saved.</div><?php e
       </div>
 
       <hr style="border:none;border-top:1px solid #E2E8F0;margin:1.5rem 0">
+      <h3 style="font-size:.95rem;margin-bottom:1rem">FAQs</h3>
+      <?php if ($hasFaqColumn): ?>
+      <div class="form-group">
+        <label>Frequently Asked Questions</label>
+        <textarea name="faqs" style="min-height:220px" placeholder="Q: How long does a website take to build?&#10;A: Most business websites take 3 to 6 weeks, depending on size.&#10;&#10;Q: Next question?&#10;A: Its answer."><?= sanitize($editSvc['faqs'] ?? '') ?></textarea>
+        <small style="color:#8892A4;display:block;margin-top:.4rem">Start each question with <strong>Q:</strong> and its answer with <strong>A:</strong>, with a blank line between FAQs. Shown on the service page and to Google as FAQ results. Leave blank to hide the section.</small>
+      </div>
+      <?php else: ?>
+      <p style="color:#8892A4;font-size:.85rem">To add FAQs to service pages, run <code>sql/seo-content.sql</code> once in phpMyAdmin.</p>
+      <?php endif; ?>
+
+      <hr style="border:none;border-top:1px solid #E2E8F0;margin:1.5rem 0">
       <h3 style="font-size:.95rem;margin-bottom:1rem">SEO</h3>
       <div class="form-group">
         <label>Focus Keyphrase</label>
@@ -187,7 +206,7 @@ if (isset($_GET['msg'])): ?><div class="alert alert-success">Saved.</div><?php e
       </div>
       <div class="form-group">
         <label>Meta Description</label>
-        <textarea name="meta_description" style="min-height:80px" placeholder="Leave blank to use the site default"><?= sanitize($editSvc['meta_description'] ?? '') ?></textarea>
+        <textarea name="meta_description" style="min-height:80px" placeholder="About 150 characters summarising the page — shown under the title in Google. Leave blank to use the site default."><?= sanitize($editSvc['meta_description'] ?? '') ?></textarea>
       </div>
 
       <button type="submit" class="btn btn-primary" style="margin-top:1rem">Save Service</button>

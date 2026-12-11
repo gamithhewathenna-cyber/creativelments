@@ -1,5 +1,6 @@
 <?php
 require_once 'includes/config.php';
+require_once 'includes/seo-content.php';
 $db = getDB();
 $slug = $_GET['slug'] ?? '';
 $stmt = $db->prepare("SELECT * FROM posts WHERE slug=? AND status='published'");
@@ -33,6 +34,11 @@ if ($post) {
     $recentStmt = $db->prepare("SELECT title, slug, image, created_at FROM posts WHERE status='published' AND id != ? ORDER BY created_at DESC LIMIT 5");
     $recentStmt->execute([$post['id']]);
     $recentPosts = $recentStmt->fetchAll();
+
+    // The service this post is about, for the box at the end of the post.
+    $activeServices = $db->query("SELECT title, slug, description FROM services WHERE active=1 AND slug != ''")->fetchAll();
+    $postService = serviceForPost($post, $activeServices);
+    $packagesLive = ($settings['packages_published'] ?? '') === '1';
 
     $recentWork = $db->query("SELECT title, image, link FROM projects WHERE active=1 ORDER BY created_at DESC LIMIT 3")->fetchAll();
 }
@@ -96,8 +102,21 @@ endif;
         <img src="<?= SITE_URL ?>/uploads/blog/<?= sanitize($post['image']) ?>" alt="<?= sanitize($post['title']) ?>" style="width:100%;border-radius:12px;margin-bottom:2rem" loading="lazy">
         <?php endif; ?>
         <div class="blog-content" style="line-height:1.85;font-size:.97rem">
-          <?= $post['content'] ?>
+          <?= cleanPostHtml($post['content']) ?>
         </div>
+        <aside class="blog-post-cta">
+          <h3><?= $postService ? 'Need help with ' . sanitize(strtolower($postService['title'])) . '?' : 'Ready to grow your business online?' ?></h3>
+          <p><?= $postService ? sanitize($postService['description']) : 'Creative Elements helps businesses get found on Google and turn visitors into customers.' ?></p>
+          <div class="blog-post-cta-actions">
+            <?php if ($packagesLive): ?><a href="/packages/" class="btn btn-primary">View Packages &amp; Pricing</a><?php endif; ?>
+            <?php if ($postService): ?>
+            <a href="/service?slug=<?= urlencode($postService['slug']) ?>" class="btn btn-outline"><?= sanitize($postService['title']) ?></a>
+            <?php else: ?>
+            <a href="/services" class="btn btn-outline">Our Services</a>
+            <?php endif; ?>
+            <?php if (!$packagesLive): ?><a href="/contact" class="btn btn-outline">Contact Us</a><?php endif; ?>
+          </div>
+        </aside>
         <div style="margin-top:3rem;padding-top:1.5rem;border-top:1px solid #E2E8F0">
           <a href="/blog" class="btn btn-dark">← Back to Blog</a>
         </div>

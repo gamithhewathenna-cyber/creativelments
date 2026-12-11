@@ -60,6 +60,14 @@
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
+  // Arriving from a service page's "Talk to Our Team" (/packages/?enquire=seo):
+  // open the form with that package already selected.
+  const requested = new URLSearchParams(location.search).get('enquire');
+  if (requested && [...packageSelect.options].some((o) => o.value === requested)) {
+    const card = document.getElementById('package-' + requested);
+    openModal(requested, card ? card.querySelector('[data-enquire]') : null);
+  }
+
   // ---- Validation (the server repeats every check — this is only for a friendlier form) ----
   const rules = {
     full_name:     (v) => v.length >= 2 || 'Please enter your full name.',

@@ -1,5 +1,7 @@
 <?php
 require_once 'includes/config.php';
+require_once 'includes/packages-data.php';
+require_once 'includes/seo-content.php';
 $db = getDB();
 $slug = $_GET['slug'] ?? '';
 $stmt = $db->prepare("SELECT * FROM services WHERE slug=? AND active=1");
@@ -15,6 +17,8 @@ if (!$service) {
     if (!empty($service['detail_image1'])) {
         $ogImage = rtrim(SITE_URL, '/') . '/uploads/services/' . $service['detail_image1'];
     }
+    // Package cards use the Packages page styles.
+    $pageStyles = ['/assets/css/packages.css'];
 }
 
 require_once 'includes/header.php';
@@ -28,6 +32,12 @@ if ($service) {
     $relatedServices = $db->prepare("SELECT * FROM services WHERE active=1 AND id != ? ORDER BY RAND() LIMIT 3");
     $relatedServices->execute([$service['id']]);
     $relatedServices = $relatedServices->fetchAll();
+
+    // FAQs (Admin → Services) and the matching packages, shown further down the page.
+    $serviceFaqs = parseFaqText($service['faqs'] ?? '');
+    $packagesLive = ($settings['packages_published'] ?? '') === '1';
+    $servicePackages = $packagesLive ? packagesForService($service['slug'], getPackages($db)) : [];
+    echo faqSchemaScript($serviceFaqs);
 }
 
 if ($service):
@@ -102,6 +112,105 @@ $icons = [
           <?= nl2br(sanitize($service['content2'])) ?>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<?php if ($packagesLive): ?>
+<!-- Pricing: the matching package(s) from Admin → Packages, or a general link -->
+<section class="section pkg-plans">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Pricing</span>
+      <h2><?= $servicePackages ? sanitize($service['title']) . ' Pricing' : 'Packages &amp; Pricing' ?></h2>
+      <p><?= $servicePackages
+          ? 'Clear, upfront pricing. Talk to our team and we will confirm exactly what your business needs.'
+          : 'See our transparent packages, or talk to our team about a solution tailored to your business.' ?></p>
+    </div>
+    <?php if ($servicePackages): ?>
+    <div class="pkg-grid pkg-grid-<?= count($servicePackages) ?>">
+      <?php foreach ($servicePackages as $pkg): ?>
+      <article class="service-card pkg-card">
+        <div class="service-icon">
+          <?php if (!empty($pkg['icon_image'])): ?>
+            <img src="<?= SITE_URL ?>/uploads/packages/<?= sanitize($pkg['icon_image']) ?>" alt="" class="pkg-icon-img" width="30" height="30">
+          <?php else: ?>
+            <?= pkgIcon($pkg['icon'], 26) ?>
+          <?php endif; ?>
+        </div>
+        <h3><?= sanitize($pkg['name']) ?></h3>
+        <p><?= sanitize($pkg['description']) ?></p>
+        <div class="pkg-price">
+          <?php if ($pkg['currency'] !== ''): ?><span class="pkg-price-currency"><?= sanitize($pkg['currency']) ?></span><?php endif; ?>
+          <span class="pkg-price-amount"><?= formatPackagePrice($pkg['price']) ?></span>
+          <span class="pkg-price-period"><?= packagePeriodLabel($pkg) ?></span>
+        </div>
+        <ul class="pkg-features">
+          <?php foreach ($pkg['features'] as $feature): ?>
+          <li><?= pkgIcon('check', 16) ?><span><?= sanitize($feature) ?></span></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if ($pkg['note'] !== ''): ?>
+        <p class="pkg-note"><?= sanitize($pkg['note']) ?></p>
+        <?php endif; ?>
+        <a href="/packages/?enquire=<?= urlencode($pkg['slug']) ?>" class="btn btn-primary pkg-card-cta">
+          <?= pkgIcon('chat', 18) ?> <?= sanitize($pkg['cta_label']) ?>
+        </a>
+      </article>
+      <?php endforeach; ?>
+    </div>
+    <p style="text-align:center;margin-top:1.75rem"><a href="/packages/" class="btn btn-outline" style="color:#0A0F1E;border-color:#E2E8F0">View All Packages</a></p>
+    <?php else: ?>
+    <p style="text-align:center"><a href="/packages/" class="btn btn-primary">View Packages &amp; Pricing</a></p>
+    <?php endif; ?>
+  </div>
+</section>
+<?php endif; ?>
+
+<!-- How to get started (same steps as the Packages page) -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header process-header">
+      <span class="section-label">How It Works</span>
+      <h2>Getting started is simple</h2>
+    </div>
+    <div class="process-flow">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3><?= $packagesLive ? 'Choose Your Package' : 'Get in Touch' ?></h3>
+        <p><?= $packagesLive ? 'Explore our packages and select the right solution for your business.' : 'Tell us about your business and what you would like to achieve.' ?></p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3>Talk to Our Team</h3>
+        <p>Discuss your business requirements with our digital experts.</p>
+      </div>
+      <div class="process-arrow">→</div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3>Let's Get to Work</h3>
+        <p>Once everything is confirmed, our team will begin your project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php if ($serviceFaqs): ?>
+<section class="section">
+  <div class="container" style="max-width:900px">
+    <div class="location-faqs" style="margin-top:0">
+      <div class="section-header" style="margin-bottom:0">
+        <span class="section-label">FAQ</span>
+        <h2><?= sanitize($service['title']) ?> — Frequently Asked Questions</h2>
+      </div>
+      <?php foreach ($serviceFaqs as $f): ?>
+      <div class="location-faq-item">
+        <h3><span class="location-faq-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><?= sanitize($f['q']) ?></h3>
+        <p><?= sanitize($f['a']) ?></p>
+      </div>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
